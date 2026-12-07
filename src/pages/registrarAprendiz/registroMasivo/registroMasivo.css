@@ -1,0 +1,23 @@
+.container-registro-masivo {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    text-align: left;
+}
+
+.registro-masivo-columna {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+    row-gap: 10px;
+}
+
+.pasos-registro-masivo .bw-card,
+.descargar-plantilla-container .bw-card {
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+

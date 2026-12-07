@@ -18,8 +18,11 @@ function Headertop({
   userRole = 'Bienestar',
   subtitle = 'SENA - Panel Bienestar',
 }) {
-  const [ menuPerfilAbierto, setMenuPerfilAbierto] = useState(false)
-  const toggleMenuPerfil = () => setMenuPerfilAbierto(!menuPerfilAbierto)
+  const [menuPerfilAbierto, setMenuPerfilAbierto] = useState(false)
+
+  const toggleMenuPerfil = () => {
+    setMenuPerfilAbierto((prev) => !prev);
+  };
 
   // funcionalidad para cerrar el menu desplegable 
   // dandole click en cuanquier parte de la pantalla
@@ -35,7 +38,7 @@ function Headertop({
     return () => {
       document.removeEventListener('mousedown', cerrarMenu)
     }
-    
+
   }, [])
   return (
     <header className="bienestar-header">
@@ -67,19 +70,19 @@ function Headertop({
 
           <div className="user-menu-container" ref={menuRef}>
             <button
-            id="perfil"
-            type="button"
-            className="user-section"
-            onClick={toggleMenuPerfil}
-            aria-expanded={menuPerfilAbierto}
-            aria-controls="menu-perfil"
-          >
-            <div className="user-info">
-              <span className="user-name">{userName}</span>
-              <span className="user-role">{userRole}</span>
-            </div>
-            <span className="user-avatar"><IconoUsuario /></span>
-            <span className={`user-chevron ${menuPerfilAbierto ? 'rotado' : ''}`}><IconoFlecha /></span>
+              id="perfil"
+              type="button"
+              className="user-section"
+              onClick={toggleMenuPerfil}
+              aria-expanded={menuPerfilAbierto}
+              aria-controls="menu-perfil"
+            >
+              <div className="user-info">
+                <span className="user-name">{userName}</span>
+                <span className="user-role">{userRole}</span>
+              </div>
+              <span className="user-avatar"><IconoUsuario /></span>
+              <span className={`user-chevron ${menuPerfilAbierto ? 'rotado' : ''}`}><IconoFlecha /></span>
             </button>
             {menuPerfilAbierto && (
               <div className="user-dropdown" id="menu-perfil">

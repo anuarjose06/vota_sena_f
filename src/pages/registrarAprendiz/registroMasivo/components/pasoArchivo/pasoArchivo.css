@@ -1,0 +1,159 @@
+
+.paso-archivo {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.paso-archivo-encabezado h2 {
+    margin: 0 0 8px;
+    color: var(--color-texto);
+    font-size: 20px;
+}
+
+.paso-archivo-encabezado p,
+.configuracion-contraseña > p {
+    margin: 0;
+    color: var(--color-texto-secundario);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Selección del archivo */
+
+.archivo-zona {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 190px;
+    padding: 24px;
+    border: 2px dashed var(--color-borde);
+    border-radius: 12px;
+    background-color: var(--color-fondo);
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.archivo-zona:hover {
+    border-color: #39a900;
+    background-color: #f7fcf4;
+}
+
+.archivo-zona input {
+    display: none;
+}
+
+.archivo-icono {
+    color: #39a900;
+    font-size: 36px;
+}
+
+.archivo-texto {
+    color: var(--color-texto);
+    font-weight: 600;
+}
+
+.archivo-ayuda,
+.archivo-formato {
+    color: var(--color-texto-secundario);
+    font-size: 13px;
+}
+
+/* Configuración de contraseña */
+
+.configuracion-contraseña {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.configuracion-contraseña-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #39a900;
+}
+
+.configuracion-contraseña-titulo h3 {
+    margin: 0;
+    color: var(--color-texto);
+    font-size: 17px;
+}
+
+.configuracion-contraseña label,
+.campo-contraseña label {
+    color: var(--color-texto);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.configuracion-contraseña select,
+.campo-contraseña input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font-size: 14px;
+    outline: none;
+}
+
+.configuracion-contraseña select:focus,
+.campo-contraseña input:focus {
+    border-color: #39a900;
+}
+
+.campo-contraseña {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Mensaje de error */
+
+.paso-archivo-error {
+    margin: 0;
+    color: #d32f2f;
+    font-size: 13px;
+}
+
+/* Botones */
+
+.paso-archivo-botones {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn-archivo-secundario,
+.btn-archivo-principal {
+    min-height: 42px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-archivo-secundario {
+    border: 1px solid var(--color-borde);
+    background: transparent;
+    color: var(--color-texto);
+}
+
+.btn-archivo-principal {
+    border: none;
+    background-color: #39a900;
+    color: #fff;
+}
+
+.btn-archivo-principal:hover {
+    background-color: #2d8500;
+}

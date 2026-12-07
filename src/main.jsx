@@ -1,16 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './styles/global.css'
-import './styles/variables.css'
-import Login from './pages/login/Login.jsx'
-import SplashScreen from './pages/splashScreen/SplashScren.jsx'
-import Bienestar from './pages/home/home-Bienestar/HomeBienestar.jsx'
-import RecoverPassword from './pages/recoverPassword/RecoverPassword.jsx'
 
+
+import App from "./App.jsx"
+
+import './styles/variables.css'
+import './styles/global.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    
-    <RecoverPassword />
+    <App />
   </StrictMode>,
 )
+
