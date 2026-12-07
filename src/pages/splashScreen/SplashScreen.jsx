@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import "./SplashScren.css";
+import "./splashScreen.css";
 
 function SplashScreen({ onFinish, duration = 6500 }) {
   const [finished, setFinished] = useState(false);

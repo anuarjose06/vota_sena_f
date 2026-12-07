@@ -1,0 +1,69 @@
+/* ============ BANNER GENERAL ============ */
+.banner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    min-width: 0;
+}
+
+.banner h1,
+.banner h2,
+.banner p {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.banner h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--font-color);
+    font-family: var(--font-family-heading);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.banner h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--font-color);
+    font-family: var(--font-family-heading);
+    margin-bottom: 0.25rem;
+}
+
+.banner p {
+    font-size: 0.95rem;
+    color: var(--font-color-secondary);
+    font-family: var(--font-family-text);
+    line-height: 1.5;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .banner h1 {
+        font-size: 1.4rem;
+    }
+
+    .banner h2 {
+        font-size: 1.2rem;
+    }
+
+    .banner p {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner h1 {
+        font-size: 1.2rem;
+    }
+
+    .banner h2 {
+        font-size: 1rem;
+    }
+
+    .banner p {
+        font-size: 0.85rem;
+    }
+}
