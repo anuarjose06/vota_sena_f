@@ -1,0 +1,75 @@
+
+.indicador-pasos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 32px;
+}
+
+.indicador-pasos-item {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.indicador-pasos-item:last-child {
+    flex: 0;
+}
+
+.indicador-pasos-contenido {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.indicador-pasos-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    color: #64748b;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.indicador-pasos-numero.activo {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+.indicador-pasos-numero.completado {
+    background-color: #e8f5e1;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.indicador-pasos-numero.pendiente {
+    background-color: #fff;
+}
+
+.indicador-pasos-titulo {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.indicador-pasos-titulo.activo {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.indicador-pasos-linea {
+    flex: 1;
+    height: 2px;
+    background-color: #cbd5e1;
+    margin: 0 16px;
+}
+
+.indicador-pasos-linea.completado {
+    background-color: var(--primary-color);
+}

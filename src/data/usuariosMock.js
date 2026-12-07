@@ -8,7 +8,7 @@ export const usuariosMock = [
         segundoApellido: "Perez",
 
         tipoDocumento: "CC",
-        numeroDocumento: "1023456789",
+        numeroDocumento: "1005662692",
 
         correoPersonal: "daniel@gmail.com",
         correoInstitucional: "daniel@soy.sena.edu.co",

@@ -1,49 +1,20 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-  scroll-padding-top: 7rem;
-}
-
-.container-estado-y-permisos {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: row;
-    text-align: left;
-}
-
-.estado-y-permisos-columna {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    background-color: #f8fafc;
-    row-gap: 10px;
-}
-
-.main-content-estado-y-permisos {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    width: 100%;
-    margin: 0;
-    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 4rem);
-    flex: 1;
-    min-width: 0; 
-}
-
 .container-princial {
     display: flex;
     flex-direction: column;
     gap: 32px;
-    padding: clamp(1.25rem, 3vw, 2.5rem);
-    border: 1px solid red;
     width: 70%;
+    max-width: 90%;
     justify-items: center;
     margin: 0 auto;
+    min-height: 100vh;
+    overflow: auto;
+}
+
+/* Resultados de búsqueda */
+.resultados-busqueda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 /* Look-for section */
@@ -57,14 +28,14 @@ html {
 }
 
 /* Look-for label y campo de input */
-.look-for label{
+.look-for label {
     font-size: 0.95rem;
     font-weight: 600;
     font-family: var(--font-family-heading);
     color: var(--font-color);
 }
 
-.look-for input{
+.look-for input {
     width: 100%;
     padding: 13px 14px;
     font-family: var(--font-family-text);
@@ -124,25 +95,25 @@ html {
 }
 
 .estado-etiqueta {
-  display: inline-block;
-  width: fit-content;
-  align-self: flex-start;
+    display: inline-block;
+    width: fit-content;
+    align-self: flex-start;
 
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
 }
 
 .estado-etiqueta.activo {
-  background-color: #dcfce7;
-  color: var(--primary-color);
-  border: 1px solid #86efac;
+    background-color: #dcfce7;
+    color: var(--primary-color);
+    border: 1px solid #86efac;
 }
 
 .estado-etiqueta.desactivado {
-  background-color: #fee2e2;
-  color: var(--font-color-quaternary);
-  border: 1px solid #fca5a5;
+    background-color: #fee2e2;
+    color: var(--font-color-quaternary);
+    border: 1px solid #fca5a5;
 }
 
 .resumen-estados {
@@ -185,48 +156,241 @@ html {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.nombre-aprendiz {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.nombre-aprendiz h3 {
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .foto-aprendiz {
-  width: 55px;          /* Mantén el ancho y alto que ya tengas definido */
-  height: 55px;
-  border-radius: 50%;
-  overflow: hidden;      /* Recorta cualquier borde que sobresalga */
-  padding: 0;            /* Evita que el ícono se encoja por márgenes internos */
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 55px;
+    /* Mantén el ancho y alto que ya tengas definido */
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    /* Recorta cualquier borde que sobresalga */
+    padding: 0;
+    /* Evita que el ícono se encoja por márgenes internos */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Para cuando se muestra el ícono de FontAwesome */
 .foto-aprendiz svg {
-  width: 100%;
-  height: 100%;
-  color: #4b5563;        /* Opcional: ajusta el color del ícono si lo deseas */
+    width: 100%;
+    height: 100%;
+    color: #4b5563;
+    /* Opcional: ajusta el color del ícono si lo deseas */
 }
 
 /* Para cuando el aprendiz sí tiene foto */
 .foto-aprendiz img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;     /* Evita que la foto se estire o deforme */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Evita que la foto se estire o deforme */
 }
 
 .programa-y-estado {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
 }
 
-.detalle-aprendiz {
+.detalles-aprendiz {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+}
+
+.dato-aprendiz-centro {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dato-aprendiz,
+.dato-aprendiz-centro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background-color: #f8fafc;
+    border: solid 1px #d6dbd6;
+    padding: 10px;
+    border-radius: 8px;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/*tarjeta estado de votacion*/
+.cambiar-estado {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.opciones-estado {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+}
+
+.opcion-estado {
+    flex: 1;
+    min-width: 0;
+    background-color: #f8fafc;
+    border: solid 1px #d6dbd6;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.opcion-estado.seleccionado.activo {
+    border-color: var(--primary-color);
+    background-color: #C4F8AA;
+}
+
+.opcion-estado.seleccionado.activo strong {
+    color: #133800;
+}
+
+.opcion-estado.seleccionado.activo span {
+    color: #226300;
+}
+
+/* Estado DESACTIVADO seleccionado (Rojo) */
+.opcion-estado.seleccionado.desactivado {
+    border-color: #EF4444;
+    background-color: #FEE2E2;
+}
+
+.opcion-estado.seleccionado.desactivado strong {
+    color: #7F1D1D;
+}
+
+.opcion-estado.seleccionado.desactivado span {
+    color: #991B1B;
+}
+
+.resumen-cambio {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
+.acciones-estado {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+/* Resumen cambio de estado */
+
+.resumen-cambio {
+    margin: 10px 0;
+    padding: 10px;
+}
+
+.resumen-cambio p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 5px 0;
+    border-bottom: 1px solid #d6dbd6;
+}
+
+.I {
+    color: #4338CA; 
+}
+
+/* Verde para Activo / Habilitado */
+.resumen-cambio .estado-habilitacion.activo {
+    color: var(--primary-color); /* Verde vibrante (o usa #133800 si lo prefieres más oscuro) */
+}
+
+/* Rojo para Desactivado / Deshabilitado */
+.resumen-cambio .estado-habilitacion.desactivado {
+    color: var(--font-color-quaternary); /* Rojo vibrante (o usa #7F1D1D si lo prefieres más oscuro) */
+}
+
+/*botón guardar estado y limpiar*/
+
+.acciones-estado {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.boton-guardar-estado {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.boton-guardar-estado.deshabilitado,
+.boton-guardar-estado:disabled {
+    background-color: #e2e8f0;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+.boton-volver {
+    background-color: var(--font-color-quaternary);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
 /* ============ Responsive ============ */
-@media (max-width: 768px) {
+@media (max-width: 1685px) {
+    .detalles-aprendiz {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columnas arriba (Documento y Ficha) */
+    }
+
+    /* Selecciona la 3ra caja (Jornada) y la de Centro para que ocupen todo el ancho */
+    .detalles-aprendiz> :nth-child(3),
+    .dato-aprendiz-centro {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 1280px) {
+    .container-princial {
+        width: 90%;
+    }
+
     .control-participacion-container {
         flex-direction: column;
     }
@@ -234,14 +398,58 @@ html {
     .control-participacion {
         width: 100%;
     }
+
+    .opciones-estado {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 768px) {
+    .container-princial {
+        width: 85%;
+        padding: clamp(1rem, 2vw, 2rem);
+    }
+
+    .control-participacion-container {
+        flex-direction: column;
+    }
+
+    .control-participacion {
+        width: 100%;
+    }
+
     .boton-guardar-cancelar {
         display: flex;
         flex-direction: column;
         gap: 10px;
     }
+
+    .opciones-estado {
+        flex-direction: column;
+    }
+
+    .detalles-aprendiz {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .dato-aprendiz-centro {
+        grid-column: 1 / -1;
+    }
+
+    .perfil-aprendiz {
+        flex-direction: row;
+    }
+
 }
 
 @media (max-width: 480px) {
+    .container-princial {
+        width: 95%;
+        padding: clamp(0.75rem, 1.5vw, 1.5rem);
+        gap: 20px;
+    }
+
     .control-participacion-container {
         flex-direction: column;
         gap: 15px;
@@ -260,12 +468,56 @@ html {
     .dato-resumen {
         padding: 12px;
     }
+
     .boton-guardar-cancelar {
         display: flex;
         flex-direction: column;
         gap: 10px;
     }
+
+    .opciones-estado {
+        flex-direction: column;
+    }
+
+    .perfil-aprendiz {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .nombre-aprendiz {
+        width: 100%;
+    }
+
+    .nombre-aprendiz h3 {
+        font-size: 1rem;
+    }
+
+    .programa-y-estado {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .detalles-aprendiz {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dato-aprendiz-centro {
+        grid-column: 1;
+    }
+
+    .dato-aprendiz,
+    .dato-aprendiz-centro {
+        padding: 8px;
+        font-size: 0.9rem;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .foto-aprendiz {
+        width: 50px;
+        height: 50px;
+        flex-shrink: 0;
+    }
 }
-
-
-

@@ -7,6 +7,30 @@ body main {
     background-color: #f8fafc;
 }
 
+/* ============ CONTENEDOR PRINCIPAL - Clase Base ============ */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 4rem);
+    min-width: 0;
+}
+
+/* Variantes para mantener compatibilidad si es necesario */
+.main-content-registrar,
+.main-content-registro-masivo,
+.main-content-estado-y-permisos,
+.main-content-home-bienestar,
+.main-content-gestion {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+}
+
+/* ============ Fin CONTENEDOR PRINCIPAL ============ */
+
 /* ============ Botones de Cambio de Sección registros (Registrar Aprendiz, Carga Masiva, Estado y Permisos) ============ */
 .boton {
     display: flex;
@@ -90,3 +114,5 @@ body main {
   outline-offset: 3px;
 }
 /* ============ Fin Botón de Reset y submit ============ */
+
+/* Arreglar el boton de guardar y cancelar en dispositivos móviles  por que esta muy dividida su responsividad */

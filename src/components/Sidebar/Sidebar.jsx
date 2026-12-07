@@ -1,20 +1,15 @@
-import { useState } from 'react'
+
+import { NavLink } from 'react-router-dom'
 import logoSena from '../../assets/images/logo.png'
 import './sidebar.css'
 
 
 export default function Sidebar({
   menuOpen = false,
-  onNavigate = () => {},
+  onNavigate = () => { },
   links = []
 
 }) {
-  const [activeSection, setActiveSection] = useState('inicio')
-
-  const handleNavigation = (id) => {
-    setActiveSection(id)
-    onNavigate()
-  }
 
   return (
     <>
@@ -38,19 +33,19 @@ export default function Sidebar({
         </div>
 
         <nav className="sidebar-nav" aria-label="Secciones de la página">
-          {links.map(({ id, label, icon }) => (
-            <a
+          {links.map(({ id, label, icon, url }) => (
+            <NavLink
               key={id}
-              href={`#${id}`}
-              className={`sidebar-link ${activeSection === id ? 'activo' : ''}`}
-              aria-current={activeSection === id ? 'page' : undefined}
-              onClick={() => handleNavigation(id)}
+              to={url}
+              className={({ isActive }) =>
+                `sidebar-link ${isActive ? "activo" : ""}`
+              }
+              end
+              onClick={onNavigate}
             >
-              <span className="sidebar-icon" aria-hidden="true">
-                {icon}
-              </span>
+              <span className="sidebar-icon">{icon}</span>
               <span>{label}</span>
-            </a>
+            </NavLink>
           ))}
         </nav>
       </aside>

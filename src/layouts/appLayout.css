@@ -1,0 +1,23 @@
+/* ESTRUCTURA GENERAL DEL LAYOUT */
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+}
+
+/* COLUMNA PRINCIPAL: HEADER Y CONTENIDO */
+.app-layout-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+}
+
+/* ÁREA DONDE SE CARGAN LAS PÁGINAS */
+.app-layout-content {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
