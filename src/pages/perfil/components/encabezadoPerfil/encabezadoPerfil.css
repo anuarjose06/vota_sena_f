@@ -1,0 +1,84 @@
+/*Este esta bien en la tarjeta, se puede modificar*/
+
+.encabezado-perfil {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  border-radius: 22px;
+  background: url(../../../../../public/images/tile50-blanco.svg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.encabezado-perfil-foto {
+  width: 85px;
+  height: 85px;
+  min-width: 85px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.encabezado-perfil-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.encabezado-perfil-foto input {
+  display: none;
+}
+
+.encabezado-perfil-avatar {
+  font-size: 80px;
+  color: #808080;
+}
+
+.encabezado-perfil-identidad h2 {
+  margin: 0 0 6px;
+  color: var(--font-color);
+  font-family: var(--font-family-heading);
+}
+
+.encabezado-perfil-identidad p {
+  margin: 0 0 10px;
+  color: var(--font-color-secondary);
+  font-family: var(--font-family-heading);
+}
+
+.encabezado-perfil-estado {
+  flex: none;
+  padding: 3px 16px;
+  border-radius: 999px;
+  background: var(--secondary-color);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+@media (max-width: 650px) {
+  .encabezado-perfil {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .encabezado-perfil-foto {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+  }
+
+  .encabezado-perfil-avatar {
+    font-size: 62px;
+  }
+
+  .encabezado-perfil-identidad h2 {
+    font-size: 1.1rem;
+  }
+}

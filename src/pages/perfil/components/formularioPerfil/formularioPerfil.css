@@ -1,0 +1,85 @@
+.perfil-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.perfil-campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.perfil-campo label {
+  margin-bottom: 6px;
+  color: var(--font-color);
+  font-family: var(--font-family-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.perfil-valor {
+  min-height: 45px;
+  margin: 0;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #f1f1f1;
+  color: var(--font-color);
+  font-family: var(--font-family-text);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.perfil-campo input {
+  width: 100%;
+  height: 45px;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  color: #333333;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  font-family: var(--font-family-text);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.perfil-campo input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(0, 120, 50, 0.12);
+}
+
+.perfil-campo input::placeholder {
+  color: #9ca3af;
+}
+
+.perfil-mensaje {
+  margin: 18px 0 0;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+}
+
+.perfil-acciones {
+  display: flex;
+  gap: 20px;
+  flex-direction: row-reverse;
+  width: 100%;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .perfil-formulario {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .perfil-acciones {
+    flex-direction: column;
+  }
+
+  .perfil-acciones button {
+    width: 100%;
+  }
+}

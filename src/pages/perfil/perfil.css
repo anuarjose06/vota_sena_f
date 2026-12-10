@@ -1,0 +1,16 @@
+.contenedor-tarjeta {
+  width: 100%;
+  max-width: 80%;
+  margin: 0 auto 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.perfil-tarjeta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
