@@ -79,11 +79,11 @@ function CambiarContrasena({ onCerrar }) {
 
           {mensaje && <p className="perfil-mensaje">{mensaje}</p>}
 
-          <div className="perfil-acciones">
-            <button type="submit" className="perfil-btn-principal">
+          <div className="boton-guardar-cancelar">
+            <button type="submit" className="boton-submit">
               Guardar contraseña
             </button>
-            <button type="button" className="perfil-btn-secundario" onClick={cerrarModal}>
+            <button type="button" className="boton-reset" onClick={cerrarModal}>
               Cancelar
             </button>
           </div>

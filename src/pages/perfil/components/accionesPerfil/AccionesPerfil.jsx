@@ -2,10 +2,10 @@ import "./accionesPerfil.css";
 
 function AccionesPerfil({ onEditar, onAbrirModalContrasena }) {
   return (
-    <div className="perfil-botones">
+    <div className="boton-guardar-cancelar">
       <button
         type="button"
-        className="perfil-btn-principal"
+        className="boton-submit"
         onClick={onEditar}
       >
         Actualizar información
@@ -13,7 +13,7 @@ function AccionesPerfil({ onEditar, onAbrirModalContrasena }) {
 
       <button
         type="button"
-        className="perfil-btn-secundario"
+        className="boton-reset"
         onClick={onAbrirModalContrasena}
       >
         Cambiar contraseña

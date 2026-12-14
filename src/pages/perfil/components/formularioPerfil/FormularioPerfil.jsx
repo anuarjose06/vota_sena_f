@@ -38,16 +38,16 @@ function FormularioPerfil({
       )}
 
       {editando && (
-        <div className="perfil-acciones">
+        <div className="boton-guardar-cancelar">
           <button
             type="submit"
-            className="perfil-btn-principal"
+            className="boton-submit"
           >
             Guardar cambios
           </button>
           <button
             type="button"
-            className="perfil-btn-secundario"
+            className="boton-reset"
             onClick={onCancelar}
           >
             Cancelar

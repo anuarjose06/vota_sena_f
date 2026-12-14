@@ -70,10 +70,8 @@
   margin-top: 20px;
 }
 
-/* Sobrescribe la tipografía de button[type='submit'] global solo en los botones de perfil no encontre para hacer cambios*/
-.perfil-acciones .perfil-btn-principal {
-  font-family: inherit;
-  font-weight: 600;
+.boton-guardar-cancelar {
+  margin-top: 25px;
 }
 
 @media (max-width: 650px) {

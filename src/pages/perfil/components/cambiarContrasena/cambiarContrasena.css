@@ -115,44 +115,14 @@
   margin-top: 25px;
 }
 
-.perfil-modal .perfil-btn-principal,
-.perfil-modal .perfil-btn-secundario {
-  padding: 11px 24px;
-  border: 0;
-  border-radius: 999px;
-  font-family: var(--font-family-text);
-  font-size: 0.95rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.perfil-modal .perfil-btn-principal {
-  background: var(--primary-color);
-  color: #ffffff;
-  font: inherit;
-  font-weight: 700;
-}
-
-.perfil-modal .perfil-btn-principal:hover {
-  background: var(--secondary-color);
-}
-
-.perfil-modal .perfil-btn-secundario {
-  background: #f8fafc;
-  color: var(--font-color);
-  font: inherit;
-  font-weight: 700;
-}
-
-.perfil-modal .perfil-btn-secundario:hover {
-  background: #f3f4f6;
-}
-
 .perfil-modal .perfil-mensaje {
   margin: 18px 0 0;
   color: var(--secondary-color);
   font-size: 0.9rem;
+}
+
+.boton-guardar-cancelar {
+  margin-top: 25px;
 }
 
 @media (max-width: 650px) {
