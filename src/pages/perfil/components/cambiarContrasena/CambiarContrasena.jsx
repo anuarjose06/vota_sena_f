@@ -1,162 +1,94 @@
 import { useState } from "react";
 import "./cambiarContrasena.css";
 
+const CAMPOS_CONTRASENA = [
+  { name: "actual", label: "Contraseña actual", placeholder: "Ingresa tu contraseña actual" },
+  { name: "nueva", label: "Nueva contraseña", placeholder: "Ingresa tu nueva contraseña" },
+  { name: "confirmar", label: "Confirmar nueva contraseña", placeholder: "Confirma tu nueva contraseña" }
+];
+
+const VACIO = { actual: "", nueva: "", confirmar: "" };
+
 function CambiarContrasena({ onCerrar }) {
-  const [mensajeContrasena, setMensajeContrasena] = useState("");
-  const [mostrarContrasena, setMostrarContrasena] = useState(false);
+  const [contrasenas, setContrasenas] = useState(VACIO);
+  const [mostrar, setMostrar] = useState(false);
+  const [mensaje, setMensaje] = useState("");
 
-  const [contrasenas, setContrasenas] = useState({
-    actual: "",
-    nueva: "",
-    confirmar: ""
-  });
-
-  function cambiarContrasena(e) {
-    setContrasenas({
-      ...contrasenas,
-      [e.target.name]: e.target.value
-    });
+  function actualizarCampo(e) {
+    const { name, value } = e.target;
+    setContrasenas((prev) => ({ ...prev, [name]: value }));
   }
 
   function cerrarModal() {
-    setMensajeContrasena("");
-    setMostrarContrasena(false);
-
-    setContrasenas({
-      actual: "",
-      nueva: "",
-      confirmar: ""
-    });
-
+    setContrasenas(VACIO);
+    setMostrar(false);
+    setMensaje("");
     onCerrar();
   }
 
-  function actualizarContrasena(e) {
-    e.preventDefault();
-
-    if (
-      contrasenas.actual === "" ||
-      contrasenas.nueva === "" ||
-      contrasenas.confirmar === ""
-    ) {
-      setMensajeContrasena("Completa todos los campos.");
-      return;
-    }
-
-    if (contrasenas.nueva.length < 8) {
-      setMensajeContrasena(
-        "La nueva contraseña debe tener mínimo 8 caracteres."
-      );
-      return;
-    }
-
-    if (contrasenas.nueva !== contrasenas.confirmar) {
-      setMensajeContrasena("Las contraseñas no coinciden.");
-      return;
-    }
-
-    setMensajeContrasena("Contraseña actualizada correctamente.");
+  function validarFormulario() {
+    const { actual, nueva, confirmar } = contrasenas;
+    if (!actual || !nueva || !confirmar) return "Completa todos los campos.";
+    if (nueva.length < 8) return "La nueva contraseña debe tener mínimo 8 caracteres.";
+    if (nueva !== confirmar) return "Las contraseñas no coinciden.";
+    return "";
   }
+
+  function guardarContrasena(e) {
+    e.preventDefault();
+    const error = validarFormulario();
+    setMensaje(error || "Contraseña actualizada correctamente.");
+  }
+
+  const tipoInput = mostrar ? "text" : "password";
 
   return (
     <div className="perfil-modal-fondo">
-
       <div className="perfil-modal">
-
         <div className="perfil-modal-cabecera">
           <h2>Cambiar contraseña</h2>
-          
         </div>
 
-        <p>
-          Ingresa tu contraseña actual y establece una nueva.
-        </p>
+        <p>Ingresa tu contraseña actual y establece una nueva.</p>
 
-        <form onSubmit={actualizarContrasena}>
-
+        <form onSubmit={guardarContrasena}>
           <div className="perfil-formulario">
-
-            <div className="perfil-campo">
-              <label htmlFor="actual">Contraseña actual</label>
-
-              <input
-                id="actual"
-                type={mostrarContrasena ? "text" : "password"}
-                name="actual"
-                value={contrasenas.actual}
-                onChange={cambiarContrasena}
-                placeholder="Ingresa tu contraseña actual"
-              />
-            </div>
-
-            <div className="perfil-campo">
-              <label htmlFor="nueva">Nueva contraseña</label>
-
-              <input
-                id="nueva"
-                type={mostrarContrasena ? "text" : "password"}
-                name="nueva"
-                value={contrasenas.nueva}
-                onChange={cambiarContrasena}
-                placeholder="Ingresa tu nueva contraseña"
-              />
-            </div>
-
-            <div className="perfil-campo">
-              <label htmlFor="confirmar">Confirmar nueva contraseña</label>
-
-              <input
-                id="confirmar"
-                type={mostrarContrasena ? "text" : "password"}
-                name="confirmar"
-                value={contrasenas.confirmar}
-                onChange={cambiarContrasena}
-                placeholder="Confirma tu nueva contraseña"
-              />
-            </div>
-
+            {CAMPOS_CONTRASENA.map((campo) => (
+              <div className="perfil-campo" key={campo.name}>
+                <label htmlFor={campo.name}>{campo.label}</label>
+                <input
+                  id={campo.name}
+                  type={tipoInput}
+                  name={campo.name}
+                  value={contrasenas[campo.name]}
+                  onChange={actualizarCampo}
+                  placeholder={campo.placeholder}
+                />
+              </div>
+            ))}
           </div>
 
           <label className="perfil-mostrar-contrasena">
             <input
               type="checkbox"
-              checked={mostrarContrasena}
-              onChange={(e) =>
-                setMostrarContrasena(e.target.checked)
-              }
+              checked={mostrar}
+              onChange={(e) => setMostrar(e.target.checked)}
             />
             Mostrar contraseñas
           </label>
 
-          {mensajeContrasena && (
-            <p className="perfil-mensaje">
-              {mensajeContrasena}
-            </p>
-          )}
+          {mensaje && <p className="perfil-mensaje">{mensaje}</p>}
 
           <div className="perfil-acciones">
-
-            <button
-              type="submit"
-              className="perfil-btn-principal"
-            >
+            <button type="submit" className="perfil-btn-principal">
               Guardar contraseña
             </button>
-
-            <button
-              type="button"
-              className="perfil-btn-secundario"
-              onClick={cerrarModal}
-            >
+            <button type="button" className="perfil-btn-secundario" onClick={cerrarModal}>
               Cancelar
             </button>
-
           </div>
-
         </form>
-
       </div>
-
     </div>
   );
 }

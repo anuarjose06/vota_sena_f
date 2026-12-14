@@ -1,6 +1,7 @@
 .perfil-formulario {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  font-family: var(--font-family-heading);
   gap: 22px;
 }
 
@@ -67,6 +68,12 @@
   flex-direction: row-reverse;
   width: 100%;
   margin-top: 20px;
+}
+
+/* Sobrescribe la tipografía de button[type='submit'] global solo en los botones de perfil no encontre para hacer cambios*/
+.perfil-acciones .perfil-btn-principal {
+  font-family: inherit;
+  font-weight: 600;
 }
 
 @media (max-width: 650px) {
