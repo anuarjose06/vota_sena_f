@@ -14,6 +14,7 @@ import RecoverPassword from "../pages/recoverPassword/RecoverPassword.jsx"
 import HomeBienestar from "../pages/home/home-Bienestar/HomeBienestar.jsx"
 import RegistrarAprendiz from "../pages/registrarAprendiz/registrarUnoAUno/RegistrarAprendiz.jsx"
 import EstadosYpermisos from "../pages/registrarAprendiz/estadosYpermisos/EstadoYpermisos.jsx"
+import Perfil from "../pages/perfil/Perfil.jsx"
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,16 @@ const router = createBrowserRouter([
   {
     path: "/recover-password",
     element: <RecoverPassword />,
+  },
+  {
+    path: "/perfil",
+    element: <AppLayout />,
+    children: [
+      {
+        index: true,
+        element: <Perfil />,
+      },
+    ],
   },
   {
     path: "/Bienestar",
@@ -43,7 +54,7 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <RegistrarAprendiz />,
-          },     
+          },
           {
             path: "registro-masivo",
             element: <RegistroMasivo />,

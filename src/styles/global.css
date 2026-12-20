@@ -20,9 +20,7 @@ body main {
 /* Variantes para mantener compatibilidad si es necesario */
 .main-content-registrar,
 .main-content-registro-masivo,
-.main-content-estado-y-permisos,
-.main-content-home-bienestar,
-.main-content-gestion {
+.main-content-estado-y-permisos {
     display: flex;
     flex-direction: column;
     gap: 32px;

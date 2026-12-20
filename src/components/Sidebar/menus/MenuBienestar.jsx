@@ -51,7 +51,7 @@ const menuBienestar = [
     id: 'perfil',
     label: 'Perfil',
     icon: <FontAwesomeIcon icon={faUser} />,
-    url: '/Bienestar/perfil'
+    url: '/perfil'
   },
 ]
 
