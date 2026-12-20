@@ -8,6 +8,7 @@ import AccionesPerfil from "./components/accionesPerfil/AccionesPerfil";
 import CambiarContrasena from "./components/cambiarContrasena/CambiarContrasena";
 import Banner from "../../components/baner/Banner";
 
+/* Esta constante hace con el map para recorrer cada input "FormularioPerfil" */
 const CAMPOS_PERFIL = [
   { nombre: "documento", etiqueta: "Número de documento", tipo: "text", editable: false },
   { nombre: "primerNombre", etiqueta: "Primer nombre", tipo: "text", editable: false },
@@ -22,12 +23,14 @@ const CAMPOS_PERFIL = [
   { nombre: "fechaNacimiento", etiqueta: "Fecha de nacimiento", tipo: "date", editable: false }
 ];
 
+// Funcion general del perfil, la que envuelve todo
 function Perfil() {
   const [editando, setEditando] = useState(false);
   const [modalContrasena, setModalContrasena] = useState(false);
   const [mensaje, setMensaje] = useState("");
   const [foto, setFoto] = useState(null);
 
+  /* Estos son los campos que se llenan en el perfil y cambian, se cambiara por la logica del BackEnd cuando este listo */
   const [usuario, setUsuario] = useState({
     documento: "10234579",
     primerNombre: "Santiago",
@@ -44,6 +47,7 @@ function Perfil() {
 
   const [usuarioOriginal, setUsuarioOriginal] = useState({});
 
+  /* Funcion para cambiar los datos que se puedan editar */
   function cambiarDato(e) {
     const { name, value } = e.target;
     const campoPermitido = CAMPOS_PERFIL.find(
@@ -58,24 +62,28 @@ function Perfil() {
     }));
   }
 
+  // Inicia la edicion de los datos unicos y requeridos 
   function iniciarEdicion() {
     setUsuarioOriginal({ ...usuario });
     setMensaje("");
     setEditando(true);
   }
 
+  // Cancela la anterior accion al estar editando los datos
   function cancelarEdicion() {
     setUsuario({ ...usuarioOriginal });
     setEditando(false);
     setMensaje("");
   }
 
+  // Actualiza los datos cambiados por el usuario
   function actualizarInformacion(e) {
     e.preventDefault();
     setEditando(false);
     setMensaje("Información guardada correctamente.");
   }
 
+  // Selecciona y cambia la imagen del usuario
   function seleccionarFoto(archivo) {
     const lector = new FileReader();
 
