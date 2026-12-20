@@ -1,0 +1,52 @@
+.votacion-fechas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.votacion-dato,
+.votacion-estado {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+}
+
+.votacion-dato p,
+.votacion-estado p {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.votacion-dato h4,
+.votacion-estado h4 {
+    margin: 4px 0 0;
+}
+
+.votacion-estado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.votacion-acciones {
+    width: 100%;
+}
+
+.votacion-acciones .boton-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.votacion-aviso {
+    margin: 12px 0 0;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 650px) {
+    .votacion-fechas {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,78 @@
+.participacion-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.participacion-cabecera p,
+.participacion-cabecera h4 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.participacion-barra {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.participacion-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary-color);
+}
+
+.participacion-texto {
+  margin: 10px 0 18px;
+  font-size: 0.9rem;
+}
+
+.participacion-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.participacion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.participacion-item h4,
+.participacion-item p {
+  margin: 0;
+}
+
+.participacion-item p {
+  font-size: 0.85rem;
+}
+
+.participacion-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.participacion-badge.abierta {
+  background: var(--secondary-color);
+  color: #ffffff;
+}
+
+.participacion-badge.proxima {
+  background: var(--font-color-quaternary);
+  color: #ffffff;
+}
